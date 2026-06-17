@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in HR Management — Research Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --champagne: #C9A84C;
+    --blush: #F2C4CE;
+    --ivory: #FDF6EC;
+    --white: #FFFFFF;
+    --mauve: #7B3F5E;
+    --mauve-light: #9d5a7a;
+    --text-dark: #2a2a2a;
+    --text-light: #6a6a6a;
+    --border: #e8dcc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 236, 0.98);
+    backdrop-filter: blur(8px);
+    padding: 12px 0 10px;
+    border-bottom: 2px solid var(--champagne);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .progress-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .progress-track {
+    height: 6px;
+    background: #e8dcc8;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--champagne), var(--mauve));
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--mauve);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--mauve) 0%, var(--mauve-light) 100%);
+    color: var(--white);
+    padding: 60px 24px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 25px 25px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kicker {
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--champagne);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--champagne);
+  }
+
+  .hero .meta {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    max-width: 65ch;
+  }
+
+  /* Consent Banner */
+  .consent-banner {
+    max-width: 900px;
+    margin: -30px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .consent-card {
+    background: var(--white);
+    border: 2px solid var(--blush);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(123, 63, 94, 0.12);
+  }
+
+  .consent-card h3 {
+    color: var(--mauve);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+
+  .consent-card p {
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .consent-btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .consent-btn.yes {
+    background: var(--mauve);
+    color: var(--white);
+  }
+
+  .consent-btn.yes:hover {
+    background: var(--mauve-light);
+    transform: translateY(-2px);
+  }
+
+  .consent-btn.no {
+    background: transparent;
+    color: var(--mauve);
+    border: 2px solid var(--mauve);
+  }
+
+  .consent-btn.no:hover {
+    background: rgba(123, 63, 94, 0.05);
+  }
+
+  /* Form Body */
+  form {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  form.hidden {
+    display: none;
+  }
+
+  /* Section */
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .sec-badge {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--mauve);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+  }
+
+  .sec-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--mauve);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .sec-sub {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin: 8px 0 24px 64px;
+    font-style: italic;
+  }
+
+  /* Question */
+  .q {
+    margin-bottom: 28px;
+  }
+
+  .q:last-child {
+    margin-bottom: 8px;
+  }
+
+  .q-label {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+    display: block;
+  }
+
+  .q-num {
+    color: var(--mauve);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  .req {
+    color: #d63031;
+    margin-left: 4px;
+  }
+
+  /* Radio/Checkbox Options */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: var(--ivory);
+  }
+
+  .opt:hover {
+    border-color: var(--champagne);
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  .opt input {
+    accent-color: var(--mauve);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .opt.checked {
+    border-color: var(--mauve);
+    background: rgba(123, 63, 94, 0.08);
+  }
+
+  /* Textarea & Text Input */
+  textarea, input[type="text"] {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    background: var(--ivory);
+    resize: vertical;
+    transition: border 0.15s ease;
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--mauve);
+    background: var(--white);
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+
+  /* Likert Matrix */
+  .matrix {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+  }
+
+  .scale-hint {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  table.likert {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+  }
+
+  table.likert th {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--mauve);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0 6px 12px;
+    text-align: center;
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--champagne);
+  }
+
+  table.likert th:first-child {
+    text-align: left;
+    width: 40%;
+    border-bottom: 2px solid var(--champagne);
+  }
+
+  table.likert td {
+    padding: 12px 6px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  table.likert td:first-child {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding-right: 12px;
+    color: var(--text-dark);
+  }
+
+  table.likert input {
+    accent-color: var(--mauve);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .likert-row:hover td {
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  /* Submit Button */
+  .submit-zone {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .btn {
+    background: var(--mauve);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 18px 52px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 24px rgba(123, 63, 94, 0.3);
+  }
+
+  .btn:hover {
+    background: var(--mauve-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(123, 63, 94, 0.4);
+  }
+
+  .submit-note {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-top: 16px;
+  }
+
+  /* Thank You */
+  .thanks {
+    display: none;
+    text-align: center;
+    padding: 80px 26px;
+    background: var(--white);
+    border-radius: 18px;
+    border: 2px solid var(--champagne);
+    max-width: 900px;
+    margin: 0 auto;
+    animation: pop 0.5s ease;
+  }
+
+  .thanks.show {
+    display: block;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .thanks .check {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--mauve);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    margin: 0 auto 28px;
+  }
+
+  .thanks h2 {
+    font-size: 2.2rem;
+    color: var(--mauve);
+    margin-bottom: 14px;
+  }
+
+  .thanks p {
+    font-weight: 500;
+    color: var(--text-dark);
+    max-width: 50ch;
+    margin: 0 auto 18px;
+    font-size: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 0 24px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .end-message {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    text-align: center;
+  }
+
+  .end-message h3 {
+    color: var(--mauve);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  .end-message p {
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 40px 20px 35px;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+    }
+
+    .section {
+      padding: 24px 18px;
+    }
+
+    .sec-sub {
+      padding-left: 0;
+      margin-left: 0;
+    }
+
+    .sec-title {
+      font-size: 1.3rem;
+    }
+
+    .consent-card {
+      padding: 20px;
+    }
+
+    .consent-actions {
+      flex-direction: column;
+    }
+
+    .consent-btn {
+      width: 100%;
+    }
+
+    table.likert {
+      min-width: 100%;
+      font-size: 0.85rem;
+    }
+
+    table.likert th:first-child {
+      width: 50%;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    <div class="progress-label" id="plabel">0% complete</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">University of Ibadan · MSc Employment Relations & HRM</div>
+    <h1>The Role of <em>Artificial Intelligence</em> in Human Resource Management</h1>
+    <div class="meta">A Comparative Study of Airtel Nigeria and MTN Nigeria · ~15 minutes</div>
+  </div>
+</header>
+
+<!-- CONSENT SECTION -->
+<div class="consent-banner">
+  <div class="consent-card" id="consentCard">
+    <h3>Research Study Consent</h3>
+    <p>Dear Respondent, my group is conducting a research study on <strong>"The Role of Artificial Intelligence in Human Resource Management: A Comparative Study of Airtel Nigeria and MTN Nigeria"</strong> as part of our MSc project in Employment Relations and HRM at the University of Ibadan.</p>
+    <p><strong>Responses are strictly confidential and anonymous.</strong> Your participation is entirely voluntary, and you may withdraw at any time. This survey takes approximately 15 minutes to complete.</p>
+    <div class="consent-actions">
+      <button class="consent-btn yes" onclick="consentYes()">Yes, I Consent to Participate</button>
+      <button class="consent-btn no" onclick="consentNo()">No, I Do Not Consent</button>
+    </div>
+  </div>
+</div>
+
+<!-- SURVEY FORM -->
+<form id="survey" class="hidden">
+
+  <!-- ============ SECTION 2: DEMOGRAPHICS ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">1</div>
+      <div class="sec-title">About You</div>
+    </div>
+    <div class="sec-sub">Help us understand who is responding to this survey.</div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q1.</span>Which organisation do you work for?<span class="req">*</span></label>
+      <div class="opts" data-group="company">
+        <label class="opt"><input type="radio" name="company" value="MTN Nigeria" required>MTN Nigeria</label>
+        <label class="opt"><input type="radio" name="company" value="Airtel Nigeria">Airtel Nigeria</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q2.</span>What is your gender?<span class="req">*</span></label>
+      <div class="opts" data-group="gender">
+        <label class="opt"><input type="radio" name="gender" value="Male" required>Male</label>
+        <label class="opt"><input type="radio" name="gender" value="Female">Female</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q3.</span>What is your age range?<span class="req">*</span></label>
+      <div class="opts" data-group="age">
+        <label class="opt"><input type="radio" name="age" value="18-25" required>18–25</label>
+        <label class="opt"><input type="radio" name="age" value="26-35">26–35</label>
+        <label class="opt"><input type="radio" name="age" value="36-45">36–45</label>
+        <label class="opt"><input type="radio" name="age" value="46-55">46–55</label>
+        <label class="opt"><input type="radio" name="age" value="Above 55">Above 55</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q4.</span>What is your highest educational qualification?<span class="req">*</span></label>
+      <div class="opts" data-group="education">
+        <label class="opt"><input type="radio" name="education" value="OND/NCE" required>OND/NCE</label>
+        <label class="opt"><input type="radio" name="education" value="HND/Bachelor's Degree">HND/Bachelor's Degree</label>
+        <label class="opt"><input type="radio" name="education" value="Master's Degree">Master's Degree</label>
+        <label class="opt"><input type="radio" name="education" value="Doctorate Degree">Doctorate Degree</label>
+        <label class="opt"><input type="radio" name="education" value="Others">Others</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q5.</span>What is your department?<span class="req">*</span></label>
+      <div class="opts" data-group="department">
+        <label class="opt"><input type="radio" name="department" value="Human Resources" required>Human Resources</label>
+        <label class="opt"><input type="radio" name="department" value="Administration">Administration</label>
+        <label class="opt"><input type="radio" name="department" value="Operations">Operations</label>
+        <label class="opt"><input type="radio" name="department" value="Customer Service">Customer Service</label>
+        <label class="opt"><input type="radio" name="department" value="Information Technology">Information Technology</label>
+        <label class="opt"><input type="radio" name="department" value="Finance">Finance</label>
+        <label class="opt"><input type="radio" name="department" value="Others">Others</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q6.</span>How many years have you worked in your current organisation?<span class="req">*</span></label>
+      <div class="opts" data-group="yearsService">
+        <label class="opt"><input type="radio" name="yearsService" value="Less than 5 years" required>Less than 5 years</label>
+        <label class="opt"><input type="radio" name="yearsService" value="5-10 years">5–10 years</label>
+        <label class="opt"><input type="radio" name="yearsService" value="11-15 years">11–15 years</label>
+        <label class="opt"><input type="radio" name="yearsService" value="Above 15 years">Above 15 years</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 3: AI ADOPTION IN HRM ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">2</div>
+      <div class="sec-title">AI Adoption in HRM</div>
+    </div>
+    <div class="sec-sub">Please indicate your level of agreement with the following statements.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q7.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>My organization uses AI-powered technologies in HR activities</td>
+              <td><input type="radio" name="sec3_q1" value="1" required></td>
+              <td><input type="radio" name="sec3_q1" value="2"></td>
+              <td><input type="radio" name="sec3_q1" value="3"></td>
+              <td><input type="radio" name="sec3_q1" value="4"></td>
+              <td><input type="radio" name="sec3_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI tools are integrated into employee recruitment and selection processes</td>
+              <td><input type="radio" name="sec3_q2" value="1" required></td>
+              <td><input type="radio" name="sec3_q2" value="2"></td>
+              <td><input type="radio" name="sec3_q2" value="3"></td>
+              <td><input type="radio" name="sec3_q2" value="4"></td>
+              <td><input type="radio" name="sec3_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI systems assist HR managers in making workforce decisions</td>
+              <td><input type="radio" name="sec3_q3" value="1" required></td>
+              <td><input type="radio" name="sec3_q3" value="2"></td>
+              <td><input type="radio" name="sec3_q3" value="3"></td>
+              <td><input type="radio" name="sec3_q3" value="4"></td>
+              <td><input type="radio" name="sec3_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI has improved the efficiency of HR operations</td>
+              <td><input type="radio" name="sec3_q4" value="1" required></td>
+              <td><input type="radio" name="sec3_q4" value="2"></td>
+              <td><input type="radio" name="sec3_q4" value="3"></td>
+              <td><input type="radio" name="sec3_q4" value="4"></td>
+              <td><input type="radio" name="sec3_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI reduces repetitive administrative HR tasks</td>
+              <td><input type="radio" name="sec3_q5" value="1" required></td>
+              <td><input type="radio" name="sec3_q5" value="2"></td>
+              <td><input type="radio" name="sec3_q5" value="3"></td>
+              <td><input type="radio" name="sec3_q5" value="4"></td>
+              <td><input type="radio" name="sec3_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI systems used by HR are reliable and easy to use</td>
+              <td><input type="radio" name="sec3_q6" value="1" required></td>
+              <td><input type="radio" name="sec3_q6" value="2"></td>
+              <td><input type="radio" name="sec3_q6" value="3"></td>
+              <td><input type="radio" name="sec3_q6" value="4"></td>
+              <td><input type="radio" name="sec3_q6" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Employees receive adequate support and training on AI-enabled HR systems</td>
+              <td><input type="radio" name="sec3_q7" value="1" required></td>
+              <td><input type="radio" name="sec3_q7" value="2"></td>
+              <td><input type="radio" name="sec3_q7" value="3"></td>
+              <td><input type="radio" name="sec3_q7" value="4"></td>
+              <td><input type="radio" name="sec3_q7" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Management is committed to expanding AI usage in HR functions</td>
+              <td><input type="radio" name="sec3_q8" value="1" required></td>
+              <td><input type="radio" name="sec3_q8" value="2"></td>
+              <td><input type="radio" name="sec3_q8" value="3"></td>
+              <td><input type="radio" name="sec3_q8" value="4"></td>
+              <td><input type="radio" name="sec3_q8" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 4: AI AND RECRUITMENT EFFECTIVENESS ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">3</div>
+      <div class="sec-title">AI and Recruitment Effectiveness</div>
+    </div>
+    <div class="sec-sub">Your views on AI in the recruitment process.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q8.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>AI reduces the time required to fill vacant positions</td>
+              <td><input type="radio" name="sec4_q1" value="1" required></td>
+              <td><input type="radio" name="sec4_q1" value="2"></td>
+              <td><input type="radio" name="sec4_q1" value="3"></td>
+              <td><input type="radio" name="sec4_q1" value="4"></td>
+              <td><input type="radio" name="sec4_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI improves the quality of candidate screening</td>
+              <td><input type="radio" name="sec4_q2" value="1" required></td>
+              <td><input type="radio" name="sec4_q2" value="2"></td>
+              <td><input type="radio" name="sec4_q2" value="3"></td>
+              <td><input type="radio" name="sec4_q2" value="4"></td>
+              <td><input type="radio" name="sec4_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI helps identify qualified candidates more accurately</td>
+              <td><input type="radio" name="sec4_q3" value="1" required></td>
+              <td><input type="radio" name="sec4_q3" value="2"></td>
+              <td><input type="radio" name="sec4_q3" value="3"></td>
+              <td><input type="radio" name="sec4_q3" value="4"></td>
+              <td><input type="radio" name="sec4_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI enhances fairness and objectivity during recruitment</td>
+              <td><input type="radio" name="sec4_q4" value="1" required></td>
+              <td><input type="radio" name="sec4_q4" value="2"></td>
+              <td><input type="radio" name="sec4_q4" value="3"></td>
+              <td><input type="radio" name="sec4_q4" value="4"></td>
+              <td><input type="radio" name="sec4_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI reduces human bias in hiring decisions</td>
+              <td><input type="radio" name="sec4_q5" value="1" required></td>
+              <td><input type="radio" name="sec4_q5" value="2"></td>
+              <td><input type="radio" name="sec4_q5" value="3"></td>
+              <td><input type="radio" name="sec4_q5" value="4"></td>
+              <td><input type="radio" name="sec4_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI improves overall recruitment outcomes</td>
+              <td><input type="radio" name="sec4_q6" value="1" required></td>
+              <td><input type="radio" name="sec4_q6" value="2"></td>
+              <td><input type="radio" name="sec4_q6" value="3"></td>
+              <td><input type="radio" name="sec4_q6" value="4"></td>
+              <td><input type="radio" name="sec4_q6" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 5: AI AND PERFORMANCE MANAGEMENT ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">4</div>
+      <div class="sec-title">AI and Performance Management</div>
+    </div>
+    <div class="sec-sub">How AI impacts employee performance evaluation.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q9.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>AI assists in monitoring employee performance effectively</td>
+              <td><input type="radio" name="sec5_q1" value="1" required></td>
+              <td><input type="radio" name="sec5_q1" value="2"></td>
+              <td><input type="radio" name="sec5_q1" value="3"></td>
+              <td><input type="radio" name="sec5_q1" value="4"></td>
+              <td><input type="radio" name="sec5_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI-generated reports improve performance appraisal accuracy</td>
+              <td><input type="radio" name="sec5_q2" value="1" required></td>
+              <td><input type="radio" name="sec5_q2" value="2"></td>
+              <td><input type="radio" name="sec5_q2" value="3"></td>
+              <td><input type="radio" name="sec5_q2" value="4"></td>
+              <td><input type="radio" name="sec5_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI helps managers make objective performance evaluations</td>
+              <td><input type="radio" name="sec5_q3" value="1" required></td>
+              <td><input type="radio" name="sec5_q3" value="2"></td>
+              <td><input type="radio" name="sec5_q3" value="3"></td>
+              <td><input type="radio" name="sec5_q3" value="4"></td>
+              <td><input type="radio" name="sec5_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI enables timely feedback to employees</td>
+              <td><input type="radio" name="sec5_q4" value="1" required></td>
+              <td><input type="radio" name="sec5_q4" value="2"></td>
+              <td><input type="radio" name="sec5_q4" value="3"></td>
+              <td><input type="radio" name="sec5_q4" value="4"></td>
+              <td><input type="radio" name="sec5_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI helps identify employees' training and development needs</td>
+              <td><input type="radio" name="sec5_q5" value="1" required></td>
+              <td><input type="radio" name="sec5_q5" value="2"></td>
+              <td><input type="radio" name="sec5_q5" value="3"></td>
+              <td><input type="radio" name="sec5_q5" value="4"></td>
+              <td><input type="radio" name="sec5_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI contributes to improved employee productivity</td>
+              <td><input type="radio" name="sec5_q6" value="1" required></td>
+              <td><input type="radio" name="sec5_q6" value="2"></td>
+              <td><input type="radio" name="sec5_q6" value="3"></td>
+              <td><input type="radio" name="sec5_q6" value="4"></td>
+              <td><input type="radio" name="sec5_q6" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 6: EMPLOYEE PERCEPTION OF AI IN HRM ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">5</div>
+      <div class="sec-title">Employee Perception of AI in HRM</div>
+    </div>
+    <div class="sec-sub">Your personal views on AI in HR systems.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q10.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>AI makes HR services faster and more efficient</td>
+              <td><input type="radio" name="sec6_q1" value="1" required></td>
+              <td><input type="radio" name="sec6_q1" value="2"></td>
+              <td><input type="radio" name="sec6_q1" value="3"></td>
+              <td><input type="radio" name="sec6_q1" value="4"></td>
+              <td><input type="radio" name="sec6_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI improves the quality of HR decisions</td>
+              <td><input type="radio" name="sec6_q2" value="1" required></td>
+              <td><input type="radio" name="sec6_q2" value="2"></td>
+              <td><input type="radio" name="sec6_q2" value="3"></td>
+              <td><input type="radio" name="sec6_q2" value="4"></td>
+              <td><input type="radio" name="sec6_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>I trust AI systems used in HR activities</td>
+              <td><input type="radio" name="sec6_q3" value="1" required></td>
+              <td><input type="radio" name="sec6_q3" value="2"></td>
+              <td><input type="radio" name="sec6_q3" value="3"></td>
+              <td><input type="radio" name="sec6_q3" value="4"></td>
+              <td><input type="radio" name="sec6_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI enhances transparency in HR processes</td>
+              <td><input type="radio" name="sec6_q4" value="1" required></td>
+              <td><input type="radio" name="sec6_q4" value="2"></td>
+              <td><input type="radio" name="sec6_q4" value="3"></td>
+              <td><input type="radio" name="sec6_q4" value="4"></td>
+              <td><input type="radio" name="sec6_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Employees are comfortable interacting with AI-enabled HR systems</td>
+              <td><input type="radio" name="sec6_q5" value="1" required></td>
+              <td><input type="radio" name="sec6_q5" value="2"></td>
+              <td><input type="radio" name="sec6_q5" value="3"></td>
+              <td><input type="radio" name="sec6_q5" value="4"></td>
+              <td><input type="radio" name="sec6_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>The benefits of AI outweigh its potential risks</td>
+              <td><input type="radio" name="sec6_q6" value="1" required></td>
+              <td><input type="radio" name="sec6_q6" value="2"></td>
+              <td><input type="radio" name="sec6_q6" value="3"></td>
+              <td><input type="radio" name="sec6_q6" value="4"></td>
+              <td><input type="radio" name="sec6_q6" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>I am willing to use AI-based HR systems in the future</td>
+              <td><input type="radio" name="sec6_q7" value="1" required></td>
+              <td><input type="radio" name="sec6_q7" value="2"></td>
+              <td><input type="radio" name="sec6_q7" value="3"></td>
+              <td><input type="radio" name="sec6_q7" value="4"></td>
+              <td><input type="radio" name="sec6_q7" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 7: EMPLOYEE SATISFACTION WITH AI-ENABLED HR ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">6</div>
+      <div class="sec-title">Employee Satisfaction with AI-Enabled HR Practices</div>
+    </div>
+    <div class="sec-sub">Your satisfaction with AI-assisted HR services.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q11.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>I am satisfied with AI-assisted HR services in my organization</td>
+              <td><input type="radio" name="sec7_q1" value="1" required></td>
+              <td><input type="radio" name="sec7_q1" value="2"></td>
+              <td><input type="radio" name="sec7_q1" value="3"></td>
+              <td><input type="radio" name="sec7_q1" value="4"></td>
+              <td><input type="radio" name="sec7_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI has improved communication between HR and employees</td>
+              <td><input type="radio" name="sec7_q2" value="1" required></td>
+              <td><input type="radio" name="sec7_q2" value="2"></td>
+              <td><input type="radio" name="sec7_q2" value="3"></td>
+              <td><input type="radio" name="sec7_q2" value="4"></td>
+              <td><input type="radio" name="sec7_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI has made HR processes more convenient and accessible</td>
+              <td><input type="radio" name="sec7_q3" value="1" required></td>
+              <td><input type="radio" name="sec7_q3" value="2"></td>
+              <td><input type="radio" name="sec7_q3" value="3"></td>
+              <td><input type="radio" name="sec7_q3" value="4"></td>
+              <td><input type="radio" name="sec7_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI has improved responsiveness to employee concerns</td>
+              <td><input type="radio" name="sec7_q4" value="1" required></td>
+              <td><input type="radio" name="sec7_q4" value="2"></td>
+              <td><input type="radio" name="sec7_q4" value="3"></td>
+              <td><input type="radio" name="sec7_q4" value="4"></td>
+              <td><input type="radio" name="sec7_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI has enhanced my overall experience with HR services</td>
+              <td><input type="radio" name="sec7_q5" value="1" required></td>
+              <td><input type="radio" name="sec7_q5" value="2"></td>
+              <td><input type="radio" name="sec7_q5" value="3"></td>
+              <td><input type="radio" name="sec7_q5" value="4"></td>
+              <td><input type="radio" name="sec7_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>AI contributes positively to employee engagement in my organization</td>
+              <td><input type="radio" name="sec7_q6" value="1" required></td>
+              <td><input type="radio" name="sec7_q6" value="2"></td>
+              <td><input type="radio" name="sec7_q6" value="3"></td>
+              <td><input type="radio" name="sec7_q6" value="4"></td>
+              <td><input type="radio" name="sec7_q6" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 8: CHALLENGES OF AI ADOPTION IN HRM ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">7</div>
+      <div class="sec-title">Challenges of AI Adoption in HRM</div>
+    </div>
+    <div class="sec-sub">Concerns and barriers to AI implementation.</div>
+
+    <div class="q">
+      <label class="q-label" style="margin-bottom: 6px;"><span class="q-num">Q12.</span>Likert Scale Questions<span class="req">*</span></label>
+      <div class="scale-hint">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</div>
+      <div class="matrix">
+        <table class="likert">
+          <thead>
+            <tr>
+              <th>Challenge Statement</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="likert-row">
+              <td>Employees are concerned that AI may replace human jobs</td>
+              <td><input type="radio" name="sec8_q1" value="1" required></td>
+              <td><input type="radio" name="sec8_q1" value="2"></td>
+              <td><input type="radio" name="sec8_q1" value="3"></td>
+              <td><input type="radio" name="sec8_q1" value="4"></td>
+              <td><input type="radio" name="sec8_q1" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Lack of adequate training limits effective AI utilization</td>
+              <td><input type="radio" name="sec8_q2" value="1" required></td>
+              <td><input type="radio" name="sec8_q2" value="2"></td>
+              <td><input type="radio" name="sec8_q2" value="3"></td>
+              <td><input type="radio" name="sec8_q2" value="4"></td>
+              <td><input type="radio" name="sec8_q2" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Data privacy and security concerns affect AI adoption</td>
+              <td><input type="radio" name="sec8_q3" value="1" required></td>
+              <td><input type="radio" name="sec8_q3" value="2"></td>
+              <td><input type="radio" name="sec8_q3" value="3"></td>
+              <td><input type="radio" name="sec8_q3" value="4"></td>
+              <td><input type="radio" name="sec8_q3" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>High implementation costs hinder AI deployment in HR</td>
+              <td><input type="radio" name="sec8_q4" value="1" required></td>
+              <td><input type="radio" name="sec8_q4" value="2"></td>
+              <td><input type="radio" name="sec8_q4" value="3"></td>
+              <td><input type="radio" name="sec8_q4" value="4"></td>
+              <td><input type="radio" name="sec8_q4" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Resistance to change affects acceptance of AI technologies</td>
+              <td><input type="radio" name="sec8_q5" value="1" required></td>
+              <td><input type="radio" name="sec8_q5" value="2"></td>
+              <td><input type="radio" name="sec8_q5" value="3"></td>
+              <td><input type="radio" name="sec8_q5" value="4"></td>
+              <td><input type="radio" name="sec8_q5" value="5"></td>
+            </tr>
+            <tr class="likert-row">
+              <td>Technical challenges reduce the effectiveness of AI systems</td>
+              <td><input type="radio" name="sec8_q6" value="1" required></td>
+              <td><input type="radio" name="sec8_q6" value="2"></td>
+              <td><input type="radio" name="sec8_q6" value="3"></td>
+              <td><input type="radio" name="sec8_q6" value="4"></td>
+              <td><input type="radio" name="sec8_q6" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 9: RECOMMENDATIONS ============ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-badge">8</div>
+      <div class="sec-title">Recommendations</div>
+    </div>
+    <div class="sec-sub">Your ideas for improving AI in HR.</div>
+
+    <div class="q">
+      <label class="q-label"><span class="q-num">Q13.</span>What recommendations would you make to improve the use of Artificial Intelligence in Human Resource Management within your organization?<span class="req">*</span></label>
+      <textarea name="recommendations" placeholder="Please share your thoughts..." required></textarea>
+    </div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div class="submit-zone">
+    <button type="submit" class="btn">Submit Survey</button>
+    <div class="submit-note">🔒 Your responses are anonymous and used for academic research only.</div>
+  </div>
+</form>
+
+<!-- THANK YOU MESSAGE -->
+<div style="max-width: 900px; margin: 0 auto; padding: 0 24px 60px;">
+  <div class="thanks" id="thanks">
+    <div class="check">✓</div>
+    <h2>Thank You!</h2>
+    <p>Your responses have been successfully recorded. Your input is invaluable to this research on AI in Human Resource Management.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Department of Employment Relations & Human Resource Management · University of Ibadan · MSc Research (2025/2026)
+</footer>
+
+<script>
+  // ============ CONSENT LOGIC ============
+  function consentYes() {
+    document.getElementById('consentCard').style.display = 'none';
+    document.getElementById('survey').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setupFormListeners();
+  }
+
+  function consentNo() {
+    document.getElementById('consentCard').innerHTML = '<div style="text-align:center; padding: 40px 20px;"><h3 style="color: var(--mauve); margin-bottom: 12px;">Thank You</h3><p>We appreciate you taking the time to review this study. If you change your mind and would like to participate, please return to this page.</p></div>';
+  }
+
+  // ============ FORM INTERACTION ============
+  function setupFormListeners() {
+    // Radio/checkbox highlight
+    document.querySelectorAll('#survey input[type="radio"], #survey input[type="checkbox"]').forEach(input => {
+      input.addEventListener('change', function() {
+        const label = this.closest('.opt');
+        if (label) {
+          if (this.type === 'radio') {
+            const group = this.closest('.opts');
+            group.querySelectorAll('.opt').forEach(o => o.classList.remove('checked'));
+          }
+          label.classList.toggle('checked', this.checked);
+        }
+        updateProgress();
+      });
+    });
+
+    // Textarea/text input listeners
+    document.querySelectorAll('#survey textarea, #survey input[type="text"]').forEach(el => {
+      el.addEventListener('change', updateProgress);
+      el.addEventListener('input', updateProgress);
+    });
+  }
+
+  // ============ PROGRESS CALCULATION ============
+  function updateProgress() {
+    const form = document.getElementById('survey');
+    if (!form || form.classList.contains('hidden')) return;
+
+    const allInputs = form.querySelectorAll('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]');
+    const radioGroups = new Set();
+    const checkedRadios = new Set();
+    const filledTextareas = new Set();
+
+    let totalFields = 0;
+    let completedFields = 0;
+
+    // Count radio button groups
+    allInputs.forEach(input => {
+      if (input.type === 'radio') {
+        radioGroups.add(input.name);
+        if (input.checked) {
+          checkedRadios.add(input.name);
+        }
+      }
+    });
+
+    totalFields += radioGroups.size;
+    completedFields += checkedRadios.size;
+
+    // Count textareas
+    allInputs.forEach(input => {
+      if (input.tagName === 'TEXTAREA' || input.type === 'text') {
+        totalFields += 1;
+        if (input.value.trim()) {
+          completedFields += 1;
+        }
+      }
+    });
+
+    const percentage = totalFields > 0 ? Math.round((completedFields / totalFields) * 100) : 0;
+    document.getElementById('bar').style.width = percentage + '%';
+    document.getElementById('plabel').textContent = percentage + '% complete';
+  }
+
+  // ============ FORM SUBMISSION ============
+  document.getElementById('survey').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Validate required fields
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      return false;
+    }
+
+    // Collect form data
+    const formData = new FormData(this);
+    const data = {};
+    formData.forEach((value, key) => {
+      if (data[key]) {
+        data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+      } else {
+        data[key] = value;
+      }
+    });
+
+    // Prepare submission to Google Form
+    // Replace with your Google Form endpoint
+    const googleFormURL = 'https://docs.google.com/forms/u/0/d/e/YOUR_FORM_ID/formResponse';
+    const googleFormData = new FormData();
+
+    // Map survey fields to Google Form entry IDs (you'll need to update these)
+    googleFormData.append('entry.XXXXXXXX', data.company || '');
+    googleFormData.append('entry.XXXXXXXX', data.gender || '');
+    googleFormData.append('entry.XXXXXXXX', data.age || '');
+    googleFormData.append('entry.XXXXXXXX', data.education || '');
+    googleFormData.append('entry.XXXXXXXX', data.department || '');
+    googleFormData.append('entry.XXXXXXXX', data.yearsService || '');
+
+    // Map all Likert responses and recommendations
+    Object.keys(data).forEach(key => {
+      if (key.startsWith('sec')) {
+        googleFormData.append('entry.XXXXXXXX', data[key]);
+      }
+    });
+
+    googleFormData.append('entry.XXXXXXXX', data.recommendations || '');
+
+    try {
+      // Send to Google Form silently
+      await fetch(googleFormURL, {
+        method: 'POST',
+        body: googleFormData,
+        mode: 'no-cors'
+      });
+
+      // Show thank you
+      document.getElementById('survey').style.display = 'none';
+      document.getElementById('thanks').classList.add('show');
+      document.getElementById('bar').style.width = '100%';
+      document.getElementById('plabel').textContent = '100% complete';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert('There was an issue submitting your response. Please try again.');
+    }
+
+    return false;
+  });
+
+  // Initialize progress on page load
+  window.addEventListener('load', function() {
+    updateProgress();
+  });
+</script>
+
+</body>
+</html>
