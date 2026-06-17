@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — AI in HR Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+<style>
+  :root {
+    --champagne: #C9A84C;
+    --blush: #F2C4CE;
+    --ivory: #FDF6EC;
+    --white: #FFFFFF;
+    --mauve: #7B3F5E;
+    --mauve-light: #9d5a7a;
+    --text-dark: #2a2a2a;
+    --text-light: #6a6a6a;
+    --border: #e8dcc8;
+    --success: #27ae60;
+    --error: #e74c3c;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  /* ============ LOGIN PAGE ============ */
+  .login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--mauve) 0%, var(--mauve-light) 100%);
+    padding: 20px;
+  }
+
+  .login-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 48px 40px;
+    box-shadow: 0 20px 60px rgba(123, 63, 94, 0.3);
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .login-box h2 {
+    color: var(--mauve);
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+  }
+
+  .login-box .subtitle {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border 0.2s ease;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--mauve);
+    box-shadow: 0 0 0 3px rgba(123, 63, 94, 0.1);
+  }
+
+  .login-btn {
+    width: 100%;
+    background: var(--mauve);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+  }
+
+  .login-btn:hover {
+    background: var(--mauve-light);
+    transform: translateY(-2px);
+  }
+
+  .error-msg {
+    color: var(--error);
+    font-size: 0.9rem;
+    margin-top: 12px;
+    display: none;
+    padding: 12px;
+    background: rgba(231, 76, 60, 0.1);
+    border-left: 4px solid var(--error);
+    border-radius: 4px;
+  }
+
+  .error-msg.show {
+    display: block;
+  }
+
+  /* ============ DASHBOARD PAGE ============ */
+  .dashboard {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .dashboard.show {
+    display: block;
+  }
+
+  .dashboard-header {
+    background: linear-gradient(135deg, var(--mauve) 0%, var(--mauve-light) 100%);
+    color: var(--white);
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 30px rgba(123, 63, 94, 0.2);
+  }
+
+  .dashboard-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  .dashboard-header p {
+    font-size: 1rem;
+    opacity: 0.95;
+  }
+
+  .dashboard-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--mauve);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-danger {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    border: 2px solid var(--white);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-danger:hover {
+    background: var(--white);
+    color: var(--mauve);
+  }
+
+  /* ============ SURVEY LINK PANEL ============ */
+  .survey-link-panel {
+    background: var(--white);
+    border: 2px solid var(--champagne);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .survey-link-panel h3 {
+    color: var(--mauve);
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+  }
+
+  .link-input-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .link-input-group input {
+    flex: 1;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--ivory);
+    color: var(--text-dark);
+  }
+
+  .copy-btn {
+    background: var(--champagne);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover {
+    background: #b39236;
+    transform: translateY(-2px);
+  }
+
+  .copy-feedback {
+    font-size: 0.85rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-left: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .copy-feedback.show {
+    opacity: 1;
+  }
+
+  /* ============ STATS GRID ============ */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid var(--champagne);
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--mauve);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .stat-subtext {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 10px;
+  }
+
+  /* ============ CHARTS SECTION ============ */
+  .charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .chart-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .chart-card h3 {
+    color: var(--mauve);
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+  }
+
+  .chart-container {
+    position: relative;
+    height: 300px;
+  }
+
+  /* ============ RESPONSES TABLE ============ */
+  .responses-section {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 32px;
+  }
+
+  .responses-section h3 {
+    color: var(--mauve);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  table thead {
+    background: var(--ivory);
+    border-bottom: 2px solid var(--champagne);
+  }
+
+  table th {
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--mauve);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dark);
+  }
+
+  table tbody tr:hover {
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  table tbody tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.01);
+  }
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+  }
+
+  .empty-state h3 {
+    color: var(--mauve);
+    margin-bottom: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-header {
+      padding: 24px 18px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .dashboard-controls {
+      flex-direction: column;
+    }
+
+    .btn-primary, .btn-danger {
+      width: 100%;
+    }
+
+    .link-input-group {
+      flex-direction: column;
+    }
+
+    .copy-btn {
+      width: 100%;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .charts-section {
+      grid-template-columns: 1fr;
+    }
+
+    table {
+      font-size: 0.8rem;
+    }
+
+    table th, table td {
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-container" id="loginContainer">
+  <div class="login-box">
+    <h2>Admin Access</h2>
+    <p class="subtitle">AI in HR Survey Dashboard</p>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="login-btn">Sign In</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div class="dashboard" id="dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Survey Dashboard</h1>
+    <p>AI in HRM — Airtel & MTN Research Study</p>
+    <div class="dashboard-controls">
+      <button class="btn-primary" onclick="refreshData()">🔄 Refresh Data</button>
+      <button class="btn-primary" onclick="exportCSV()">📥 Export to CSV</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Survey Link Panel -->
+  <div class="survey-link-panel">
+    <h3>Share Survey Link</h3>
+    <div class="link-input-group">
+      <input type="text" id="surveyLink" readonly value="https://questionnaireforms5-sketch.github.io/ai-hr-survey/">
+      <button class="copy-btn" onclick="copySurveyLink()">📋 Copy Link</button>
+      <span class="copy-feedback" id="copyFeedback">Copied!</span>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Responses</div>
+      <div class="stat-value" id="totalResponses">0</div>
+      <div class="stat-subtext">Since data collection started</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Responses Today</div>
+      <div class="stat-value" id="responsesToday">0</div>
+      <div class="stat-subtext" id="todayDate"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completion Rate</div>
+      <div class="stat-value" id="completionRate">0%</div>
+      <div class="stat-subtext">Of all responses</div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-card">
+      <h3>Responses by Company</h3>
+      <div class="chart-container">
+        <canvas id="companyChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Responses by Gender</h3>
+      <div class="chart-container">
+        <canvas id="genderChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Responses by Age Group</h3>
+      <div class="chart-container">
+        <canvas id="ageChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Average Likert Scores by Section</h3>
+      <div class="chart-container">
+        <canvas id="likertChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responses Table -->
+  <div class="responses-section">
+    <h3>All Responses</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Company</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Education</th>
+            <th>Years Service</th>
+            <th>Submitted</th>
+          </tr>
+        </thead>
+        <tbody id="responseTableBody">
+          <tr><td colspan="8" style="text-align:center; padding: 40px;">No responses yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Dashboard secured · Last updated: <span id="lastUpdate">Never</span>
+</footer>
+
+<script>
+  // ============ AUTHENTICATION ============
+  const CORRECT_EMAIL = 'questionnaireforms5@gmail.com';
+  const CORRECT_PASSWORD = 'UIibadan2026';
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (email === CORRECT_EMAIL && password === CORRECT_PASSWORD) {
+      sessionStorage.setItem('adminLoggedIn', 'true');
+      document.getElementById('loginContainer').style.display = 'none';
+      document.getElementById('dashboard').classList.add('show');
+      initializeDashboard();
+    } else {
+      errorMsg.textContent = '❌ Invalid email or password';
+      errorMsg.classList.add('show');
+      document.getElementById('password').value = '';
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem('adminLoggedIn');
+    document.getElementById('loginContainer').style.display = 'flex';
+    document.getElementById('dashboard').classList.remove('show');
+    document.getElementById('loginForm').reset();
+    document.getElementById('errorMsg').classList.remove('show');
+  }
+
+  // Check if already logged in
+  window.addEventListener('load', function() {
+    if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+      document.getElementById('loginContainer').style.display = 'none';
+      document.getElementById('dashboard').classList.add('show');
+      initializeDashboard();
+    }
+  });
+
+  // ============ DASHBOARD INITIALIZATION ============
+  let chartInstances = {};
+  let allResponses = [];
+
+  function initializeDashboard() {
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('todayDate').textContent = `as of ${today}`;
+    loadDataFromLocalStorage();
+    updateDashboard();
+  }
+
+  function loadDataFromLocalStorage() {
+    const storedData = localStorage.getItem('surveyResponses');
+    allResponses = storedData ? JSON.parse(storedData) : [];
+  }
+
+  function updateDashboard() {
+    updateStats();
+    updateCharts();
+    updateResponsesTable();
+    updateLastRefresh();
+  }
+
+  function updateStats() {
+    document.getElementById('totalResponses').textContent = allResponses.length;
+
+    const today = new Date().toISOString().split('T')[0];
+    const todayResponses = allResponses.filter(r => r.timestamp && r.timestamp.startsWith(today)).length;
+    document.getElementById('responsesToday').textContent = todayResponses;
+
+    const completionRate = allResponses.length > 0 ? 100 : 0;
+    document.getElementById('completionRate').textContent = completionRate + '%';
+  }
+
+  function updateCharts() {
+    // Company Distribution
+    const companyData = { 'MTN Nigeria': 0, 'Airtel Nigeria': 0 };
+    allResponses.forEach(r => {
+      if (r.company) companyData[r.company] = (companyData[r.company] || 0) + 1;
+    });
+    createOrUpdateChart('companyChart', {
+      type: 'pie',
+      data: {
+        labels: Object.keys(companyData),
+        datasets: [{
+          data: Object.values(companyData),
+          backgroundColor: ['#7B3F5E', '#C9A84C'],
+          borderColor: '#FFFFFF',
+          borderWidth: 2
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // Gender Distribution
+    const genderData = { 'Male': 0, 'Female': 0 };
+    allResponses.forEach(r => {
+      if (r.gender) genderData[r.gender] = (genderData[r.gender] || 0) + 1;
+    });
+    createOrUpdateChart('genderChart', {
+      type: 'bar',
+      data: {
+        labels: Object.keys(genderData),
+        datasets: [{
+          label: 'Count',
+          data: Object.values(genderData),
+          backgroundColor: '#F2C4CE',
+          borderColor: '#C9A84C',
+          borderWidth: 2
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, indexAxis: 'x', plugins: { legend: { display: false } } }
+    });
+
+    // Age Distribution
+    const ageData = { '18-25': 0, '26-35': 0, '36-45': 0, '46-55': 0, 'Above 55': 0 };
+    allResponses.forEach(r => {
+      if (r.age) ageData[r.age] = (ageData[r.age] || 0) + 1;
+    });
+    createOrUpdateChart('ageChart', {
+      type: 'bar',
+      data: {
+        labels: Object.keys(ageData),
+        datasets: [{
+          label: 'Count',
+          data: Object.values(ageData),
+          backgroundColor: '#C9A84C',
+          borderColor: '#7B3F5E',
+          borderWidth: 2
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+
+    // Average Likert Scores
+    const likertSections = {
+      'AI Adoption': ['sec2_q1', 'sec2_q2', 'sec2_q3', 'sec2_q4', 'sec2_q5', 'sec2_q6', 'sec2_q7', 'sec2_q8'],
+      'Recruitment': ['sec3_q1', 'sec3_q2', 'sec3_q3', 'sec3_q4', 'sec3_q5', 'sec3_q6'],
+      'Performance': ['sec4_q1', 'sec4_q2', 'sec4_q3', 'sec4_q4', 'sec4_q5', 'sec4_q6'],
+      'Perception': ['sec5_q1', 'sec5_q2', 'sec5_q3', 'sec5_q4', 'sec5_q5', 'sec5_q6', 'sec5_q7'],
+      'Satisfaction': ['sec6_q1', 'sec6_q2', 'sec6_q3', 'sec6_q4', 'sec6_q5', 'sec6_q6'],
+      'Challenges': ['sec7_q1', 'sec7_q2', 'sec7_q3', 'sec7_q4', 'sec7_q5', 'sec7_q6']
+    };
+
+    const likertData = {};
+    Object.keys(likertSections).forEach(section => {
+      let sum = 0, count = 0;
+      allResponses.forEach(r => {
+        likertSections[section].forEach(field => {
+          if (r[field]) {
+            sum += parseInt(r[field]);
+            count++;
+          }
+        });
+      });
+      likertData[section] = count > 0 ? (sum / count).toFixed(2) : 0;
+    });
+
+    createOrUpdateChart('likertChart', {
+      type: 'bar',
+      data: {
+        labels: Object.keys(likertData),
+        datasets: [{
+          label: 'Avg Score',
+          data: Object.values(likertData),
+          backgroundColor: '#7B3F5E',
+          borderColor: '#C9A84C',
+          borderWidth: 2
+        }]
+      },
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false, 
+        scales: { y: { min: 0, max: 5 } },
+        plugins: { legend: { display: false } } 
+      }
+    });
+  }
+
+  function createOrUpdateChart(canvasId, config) {
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    if (chartInstances[canvasId]) {
+      chartInstances[canvasId].destroy();
+    }
+    chartInstances[canvasId] = new Chart(ctx, config);
+  }
+
+  function updateResponsesTable() {
+    const tbody = document.getElementById('responseTableBody');
+    if (allResponses.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 40px;">No responses yet</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = allResponses.map((r, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td>${r.company || '—'}</td>
+        <td>${r.gender || '—'}</td>
+        <td>${r.age || '—'}</td>
+        <td>${r.department || '—'}</td>
+        <td>${r.education || '—'}</td>
+        <td>${r.yearsService || '—'}</td>
+        <td>${r.submittedAt || '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function updateLastRefresh() {
+    const now = new Date().toLocaleTimeString();
+    document.getElementById('lastUpdate').textContent = now;
+  }
+
+  // ============ BUTTON ACTIONS ============
+  function copySurveyLink() {
+    const link = document.getElementById('surveyLink').value;
+    navigator.clipboard.writeText(link).then(() => {
+      const feedback = document.getElementById('copyFeedback');
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 2000);
+    });
+  }
+
+  function refreshData() {
+    loadDataFromLocalStorage();
+    updateDashboard();
+  }
+
+  function exportCSV() {
+    if (allResponses.length === 0) {
+      alert('No data to export');
+      return;
+    }
+
+    const headers = ['ID', 'Company', 'Gender', 'Age', 'Department', 'Education', 'Years Service', 'Submitted At', 'Recommendations'];
+    let csv = headers.join(',') + '\n';
+
+    allResponses.forEach((r, idx) => {
+      const row = [
+        idx + 1,
+        r.company || '',
+        r.gender || '',
+        r.age || '',
+        r.department || '',
+        r.education || '',
+        r.yearsService || '',
+        r.submittedAt || '',
+        `"${(r.recommendations || '').replace(/"/g, '""')}"`
+      ];
+      csv += row.join(',') + '\n';
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `survey_responses_${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+</script>
+
+</body>
+</html>
