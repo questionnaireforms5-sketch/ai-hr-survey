@@ -43,6 +43,152 @@
     font-weight: 700;
   }
 
+  /* ============ ADMIN BUTTON & MODAL ============ */
+  .admin-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--mauve);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(123, 63, 94, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .admin-button:hover {
+    background: var(--mauve-light);
+    transform: scale(1.1);
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(123, 63, 94, 0.3);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-box h2 {
+    color: var(--mauve);
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+  }
+
+  .modal-box .subtitle {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border 0.2s ease;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--mauve);
+    box-shadow: 0 0 0 3px rgba(123, 63, 94, 0.1);
+  }
+
+  .login-btn {
+    width: 100%;
+    background: var(--mauve);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .login-btn:hover {
+    background: var(--mauve-light);
+    transform: translateY(-2px);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .close-btn:hover {
+    color: var(--mauve);
+  }
+
+  .error-msg {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: none;
+    padding: 10px;
+    background: rgba(231, 76, 60, 0.1);
+    border-left: 4px solid #e74c3c;
+    border-radius: 4px;
+  }
+
+  .error-msg.show {
+    display: block;
+  }
+
   /* Progress Bar */
   .progress-wrap {
     position: sticky;
@@ -519,25 +665,19 @@
     margin: 0 auto;
   }
 
-  .end-message {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 24px 60px;
-    text-align: center;
-  }
-
-  .end-message h3 {
-    color: var(--mauve);
-    margin-bottom: 12px;
-    font-size: 1.3rem;
-  }
-
-  .end-message p {
-    color: var(--text-dark);
-    margin-bottom: 8px;
-  }
-
   @media (max-width: 640px) {
+    .admin-button {
+      width: 45px;
+      height: 45px;
+      font-size: 1.3rem;
+      top: 15px;
+      right: 15px;
+    }
+
+    .modal-box {
+      padding: 30px;
+    }
+
     .hero {
       padding: 40px 20px 35px;
     }
@@ -589,6 +729,30 @@
 </head>
 <body>
 
+<!-- ADMIN LOGIN BUTTON -->
+<button class="admin-button" onclick="openAdminModal()" title="Admin Login">🔐</button>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeAdminModal()">&times;</button>
+    <h2>Admin Access</h2>
+    <p class="subtitle">Survey Dashboard Login</p>
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <div class="form-group">
+        <label for="adminEmail">Email Address</label>
+        <input type="email" id="adminEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="login-btn">Login to Dashboard</button>
+      <div class="error-msg" id="adminErrorMsg"></div>
+    </form>
+  </div>
+</div>
+
 <!-- PROGRESS BAR -->
 <div class="progress-wrap">
   <div class="progress-inner">
@@ -622,7 +786,7 @@
 <!-- SURVEY FORM -->
 <form id="survey" class="hidden">
 
-  <!-- ============ SECTION 2: DEMOGRAPHICS ============ -->
+  <!-- ============ SECTION 1: DEMOGRAPHICS ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">1</div>
@@ -692,7 +856,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 3: AI ADOPTION IN HRM ============ -->
+  <!-- ============ SECTION 2: AI ADOPTION IN HRM ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">2</div>
@@ -718,67 +882,67 @@
           <tbody>
             <tr class="likert-row">
               <td>My organization uses AI-powered technologies in HR activities</td>
-              <td><input type="radio" name="sec3_q1" value="1" required></td>
-              <td><input type="radio" name="sec3_q1" value="2"></td>
-              <td><input type="radio" name="sec3_q1" value="3"></td>
-              <td><input type="radio" name="sec3_q1" value="4"></td>
-              <td><input type="radio" name="sec3_q1" value="5"></td>
+              <td><input type="radio" name="sec2_q1" value="1" required></td>
+              <td><input type="radio" name="sec2_q1" value="2"></td>
+              <td><input type="radio" name="sec2_q1" value="3"></td>
+              <td><input type="radio" name="sec2_q1" value="4"></td>
+              <td><input type="radio" name="sec2_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI tools are integrated into employee recruitment and selection processes</td>
-              <td><input type="radio" name="sec3_q2" value="1" required></td>
-              <td><input type="radio" name="sec3_q2" value="2"></td>
-              <td><input type="radio" name="sec3_q2" value="3"></td>
-              <td><input type="radio" name="sec3_q2" value="4"></td>
-              <td><input type="radio" name="sec3_q2" value="5"></td>
+              <td><input type="radio" name="sec2_q2" value="1" required></td>
+              <td><input type="radio" name="sec2_q2" value="2"></td>
+              <td><input type="radio" name="sec2_q2" value="3"></td>
+              <td><input type="radio" name="sec2_q2" value="4"></td>
+              <td><input type="radio" name="sec2_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI systems assist HR managers in making workforce decisions</td>
-              <td><input type="radio" name="sec3_q3" value="1" required></td>
-              <td><input type="radio" name="sec3_q3" value="2"></td>
-              <td><input type="radio" name="sec3_q3" value="3"></td>
-              <td><input type="radio" name="sec3_q3" value="4"></td>
-              <td><input type="radio" name="sec3_q3" value="5"></td>
+              <td><input type="radio" name="sec2_q3" value="1" required></td>
+              <td><input type="radio" name="sec2_q3" value="2"></td>
+              <td><input type="radio" name="sec2_q3" value="3"></td>
+              <td><input type="radio" name="sec2_q3" value="4"></td>
+              <td><input type="radio" name="sec2_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI has improved the efficiency of HR operations</td>
-              <td><input type="radio" name="sec3_q4" value="1" required></td>
-              <td><input type="radio" name="sec3_q4" value="2"></td>
-              <td><input type="radio" name="sec3_q4" value="3"></td>
-              <td><input type="radio" name="sec3_q4" value="4"></td>
-              <td><input type="radio" name="sec3_q4" value="5"></td>
+              <td><input type="radio" name="sec2_q4" value="1" required></td>
+              <td><input type="radio" name="sec2_q4" value="2"></td>
+              <td><input type="radio" name="sec2_q4" value="3"></td>
+              <td><input type="radio" name="sec2_q4" value="4"></td>
+              <td><input type="radio" name="sec2_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI reduces repetitive administrative HR tasks</td>
-              <td><input type="radio" name="sec3_q5" value="1" required></td>
-              <td><input type="radio" name="sec3_q5" value="2"></td>
-              <td><input type="radio" name="sec3_q5" value="3"></td>
-              <td><input type="radio" name="sec3_q5" value="4"></td>
-              <td><input type="radio" name="sec3_q5" value="5"></td>
+              <td><input type="radio" name="sec2_q5" value="1" required></td>
+              <td><input type="radio" name="sec2_q5" value="2"></td>
+              <td><input type="radio" name="sec2_q5" value="3"></td>
+              <td><input type="radio" name="sec2_q5" value="4"></td>
+              <td><input type="radio" name="sec2_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI systems used by HR are reliable and easy to use</td>
-              <td><input type="radio" name="sec3_q6" value="1" required></td>
-              <td><input type="radio" name="sec3_q6" value="2"></td>
-              <td><input type="radio" name="sec3_q6" value="3"></td>
-              <td><input type="radio" name="sec3_q6" value="4"></td>
-              <td><input type="radio" name="sec3_q6" value="5"></td>
+              <td><input type="radio" name="sec2_q6" value="1" required></td>
+              <td><input type="radio" name="sec2_q6" value="2"></td>
+              <td><input type="radio" name="sec2_q6" value="3"></td>
+              <td><input type="radio" name="sec2_q6" value="4"></td>
+              <td><input type="radio" name="sec2_q6" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Employees receive adequate support and training on AI-enabled HR systems</td>
-              <td><input type="radio" name="sec3_q7" value="1" required></td>
-              <td><input type="radio" name="sec3_q7" value="2"></td>
-              <td><input type="radio" name="sec3_q7" value="3"></td>
-              <td><input type="radio" name="sec3_q7" value="4"></td>
-              <td><input type="radio" name="sec3_q7" value="5"></td>
+              <td><input type="radio" name="sec2_q7" value="1" required></td>
+              <td><input type="radio" name="sec2_q7" value="2"></td>
+              <td><input type="radio" name="sec2_q7" value="3"></td>
+              <td><input type="radio" name="sec2_q7" value="4"></td>
+              <td><input type="radio" name="sec2_q7" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Management is committed to expanding AI usage in HR functions</td>
-              <td><input type="radio" name="sec3_q8" value="1" required></td>
-              <td><input type="radio" name="sec3_q8" value="2"></td>
-              <td><input type="radio" name="sec3_q8" value="3"></td>
-              <td><input type="radio" name="sec3_q8" value="4"></td>
-              <td><input type="radio" name="sec3_q8" value="5"></td>
+              <td><input type="radio" name="sec2_q8" value="1" required></td>
+              <td><input type="radio" name="sec2_q8" value="2"></td>
+              <td><input type="radio" name="sec2_q8" value="3"></td>
+              <td><input type="radio" name="sec2_q8" value="4"></td>
+              <td><input type="radio" name="sec2_q8" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -786,7 +950,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 4: AI AND RECRUITMENT EFFECTIVENESS ============ -->
+  <!-- ============ SECTION 3: AI AND RECRUITMENT EFFECTIVENESS ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">3</div>
@@ -812,51 +976,51 @@
           <tbody>
             <tr class="likert-row">
               <td>AI reduces the time required to fill vacant positions</td>
-              <td><input type="radio" name="sec4_q1" value="1" required></td>
-              <td><input type="radio" name="sec4_q1" value="2"></td>
-              <td><input type="radio" name="sec4_q1" value="3"></td>
-              <td><input type="radio" name="sec4_q1" value="4"></td>
-              <td><input type="radio" name="sec4_q1" value="5"></td>
+              <td><input type="radio" name="sec3_q1" value="1" required></td>
+              <td><input type="radio" name="sec3_q1" value="2"></td>
+              <td><input type="radio" name="sec3_q1" value="3"></td>
+              <td><input type="radio" name="sec3_q1" value="4"></td>
+              <td><input type="radio" name="sec3_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI improves the quality of candidate screening</td>
-              <td><input type="radio" name="sec4_q2" value="1" required></td>
-              <td><input type="radio" name="sec4_q2" value="2"></td>
-              <td><input type="radio" name="sec4_q2" value="3"></td>
-              <td><input type="radio" name="sec4_q2" value="4"></td>
-              <td><input type="radio" name="sec4_q2" value="5"></td>
+              <td><input type="radio" name="sec3_q2" value="1" required></td>
+              <td><input type="radio" name="sec3_q2" value="2"></td>
+              <td><input type="radio" name="sec3_q2" value="3"></td>
+              <td><input type="radio" name="sec3_q2" value="4"></td>
+              <td><input type="radio" name="sec3_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI helps identify qualified candidates more accurately</td>
-              <td><input type="radio" name="sec4_q3" value="1" required></td>
-              <td><input type="radio" name="sec4_q3" value="2"></td>
-              <td><input type="radio" name="sec4_q3" value="3"></td>
-              <td><input type="radio" name="sec4_q3" value="4"></td>
-              <td><input type="radio" name="sec4_q3" value="5"></td>
+              <td><input type="radio" name="sec3_q3" value="1" required></td>
+              <td><input type="radio" name="sec3_q3" value="2"></td>
+              <td><input type="radio" name="sec3_q3" value="3"></td>
+              <td><input type="radio" name="sec3_q3" value="4"></td>
+              <td><input type="radio" name="sec3_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI enhances fairness and objectivity during recruitment</td>
-              <td><input type="radio" name="sec4_q4" value="1" required></td>
-              <td><input type="radio" name="sec4_q4" value="2"></td>
-              <td><input type="radio" name="sec4_q4" value="3"></td>
-              <td><input type="radio" name="sec4_q4" value="4"></td>
-              <td><input type="radio" name="sec4_q4" value="5"></td>
+              <td><input type="radio" name="sec3_q4" value="1" required></td>
+              <td><input type="radio" name="sec3_q4" value="2"></td>
+              <td><input type="radio" name="sec3_q4" value="3"></td>
+              <td><input type="radio" name="sec3_q4" value="4"></td>
+              <td><input type="radio" name="sec3_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI reduces human bias in hiring decisions</td>
-              <td><input type="radio" name="sec4_q5" value="1" required></td>
-              <td><input type="radio" name="sec4_q5" value="2"></td>
-              <td><input type="radio" name="sec4_q5" value="3"></td>
-              <td><input type="radio" name="sec4_q5" value="4"></td>
-              <td><input type="radio" name="sec4_q5" value="5"></td>
+              <td><input type="radio" name="sec3_q5" value="1" required></td>
+              <td><input type="radio" name="sec3_q5" value="2"></td>
+              <td><input type="radio" name="sec3_q5" value="3"></td>
+              <td><input type="radio" name="sec3_q5" value="4"></td>
+              <td><input type="radio" name="sec3_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI improves overall recruitment outcomes</td>
-              <td><input type="radio" name="sec4_q6" value="1" required></td>
-              <td><input type="radio" name="sec4_q6" value="2"></td>
-              <td><input type="radio" name="sec4_q6" value="3"></td>
-              <td><input type="radio" name="sec4_q6" value="4"></td>
-              <td><input type="radio" name="sec4_q6" value="5"></td>
+              <td><input type="radio" name="sec3_q6" value="1" required></td>
+              <td><input type="radio" name="sec3_q6" value="2"></td>
+              <td><input type="radio" name="sec3_q6" value="3"></td>
+              <td><input type="radio" name="sec3_q6" value="4"></td>
+              <td><input type="radio" name="sec3_q6" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -864,7 +1028,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 5: AI AND PERFORMANCE MANAGEMENT ============ -->
+  <!-- ============ SECTION 4: AI AND PERFORMANCE MANAGEMENT ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">4</div>
@@ -890,51 +1054,51 @@
           <tbody>
             <tr class="likert-row">
               <td>AI assists in monitoring employee performance effectively</td>
-              <td><input type="radio" name="sec5_q1" value="1" required></td>
-              <td><input type="radio" name="sec5_q1" value="2"></td>
-              <td><input type="radio" name="sec5_q1" value="3"></td>
-              <td><input type="radio" name="sec5_q1" value="4"></td>
-              <td><input type="radio" name="sec5_q1" value="5"></td>
+              <td><input type="radio" name="sec4_q1" value="1" required></td>
+              <td><input type="radio" name="sec4_q1" value="2"></td>
+              <td><input type="radio" name="sec4_q1" value="3"></td>
+              <td><input type="radio" name="sec4_q1" value="4"></td>
+              <td><input type="radio" name="sec4_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI-generated reports improve performance appraisal accuracy</td>
-              <td><input type="radio" name="sec5_q2" value="1" required></td>
-              <td><input type="radio" name="sec5_q2" value="2"></td>
-              <td><input type="radio" name="sec5_q2" value="3"></td>
-              <td><input type="radio" name="sec5_q2" value="4"></td>
-              <td><input type="radio" name="sec5_q2" value="5"></td>
+              <td><input type="radio" name="sec4_q2" value="1" required></td>
+              <td><input type="radio" name="sec4_q2" value="2"></td>
+              <td><input type="radio" name="sec4_q2" value="3"></td>
+              <td><input type="radio" name="sec4_q2" value="4"></td>
+              <td><input type="radio" name="sec4_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI helps managers make objective performance evaluations</td>
-              <td><input type="radio" name="sec5_q3" value="1" required></td>
-              <td><input type="radio" name="sec5_q3" value="2"></td>
-              <td><input type="radio" name="sec5_q3" value="3"></td>
-              <td><input type="radio" name="sec5_q3" value="4"></td>
-              <td><input type="radio" name="sec5_q3" value="5"></td>
+              <td><input type="radio" name="sec4_q3" value="1" required></td>
+              <td><input type="radio" name="sec4_q3" value="2"></td>
+              <td><input type="radio" name="sec4_q3" value="3"></td>
+              <td><input type="radio" name="sec4_q3" value="4"></td>
+              <td><input type="radio" name="sec4_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI enables timely feedback to employees</td>
-              <td><input type="radio" name="sec5_q4" value="1" required></td>
-              <td><input type="radio" name="sec5_q4" value="2"></td>
-              <td><input type="radio" name="sec5_q4" value="3"></td>
-              <td><input type="radio" name="sec5_q4" value="4"></td>
-              <td><input type="radio" name="sec5_q4" value="5"></td>
+              <td><input type="radio" name="sec4_q4" value="1" required></td>
+              <td><input type="radio" name="sec4_q4" value="2"></td>
+              <td><input type="radio" name="sec4_q4" value="3"></td>
+              <td><input type="radio" name="sec4_q4" value="4"></td>
+              <td><input type="radio" name="sec4_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI helps identify employees' training and development needs</td>
-              <td><input type="radio" name="sec5_q5" value="1" required></td>
-              <td><input type="radio" name="sec5_q5" value="2"></td>
-              <td><input type="radio" name="sec5_q5" value="3"></td>
-              <td><input type="radio" name="sec5_q5" value="4"></td>
-              <td><input type="radio" name="sec5_q5" value="5"></td>
+              <td><input type="radio" name="sec4_q5" value="1" required></td>
+              <td><input type="radio" name="sec4_q5" value="2"></td>
+              <td><input type="radio" name="sec4_q5" value="3"></td>
+              <td><input type="radio" name="sec4_q5" value="4"></td>
+              <td><input type="radio" name="sec4_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI contributes to improved employee productivity</td>
-              <td><input type="radio" name="sec5_q6" value="1" required></td>
-              <td><input type="radio" name="sec5_q6" value="2"></td>
-              <td><input type="radio" name="sec5_q6" value="3"></td>
-              <td><input type="radio" name="sec5_q6" value="4"></td>
-              <td><input type="radio" name="sec5_q6" value="5"></td>
+              <td><input type="radio" name="sec4_q6" value="1" required></td>
+              <td><input type="radio" name="sec4_q6" value="2"></td>
+              <td><input type="radio" name="sec4_q6" value="3"></td>
+              <td><input type="radio" name="sec4_q6" value="4"></td>
+              <td><input type="radio" name="sec4_q6" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -942,7 +1106,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 6: EMPLOYEE PERCEPTION OF AI IN HRM ============ -->
+  <!-- ============ SECTION 5: EMPLOYEE PERCEPTION OF AI IN HRM ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">5</div>
@@ -968,59 +1132,59 @@
           <tbody>
             <tr class="likert-row">
               <td>AI makes HR services faster and more efficient</td>
-              <td><input type="radio" name="sec6_q1" value="1" required></td>
-              <td><input type="radio" name="sec6_q1" value="2"></td>
-              <td><input type="radio" name="sec6_q1" value="3"></td>
-              <td><input type="radio" name="sec6_q1" value="4"></td>
-              <td><input type="radio" name="sec6_q1" value="5"></td>
+              <td><input type="radio" name="sec5_q1" value="1" required></td>
+              <td><input type="radio" name="sec5_q1" value="2"></td>
+              <td><input type="radio" name="sec5_q1" value="3"></td>
+              <td><input type="radio" name="sec5_q1" value="4"></td>
+              <td><input type="radio" name="sec5_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI improves the quality of HR decisions</td>
-              <td><input type="radio" name="sec6_q2" value="1" required></td>
-              <td><input type="radio" name="sec6_q2" value="2"></td>
-              <td><input type="radio" name="sec6_q2" value="3"></td>
-              <td><input type="radio" name="sec6_q2" value="4"></td>
-              <td><input type="radio" name="sec6_q2" value="5"></td>
+              <td><input type="radio" name="sec5_q2" value="1" required></td>
+              <td><input type="radio" name="sec5_q2" value="2"></td>
+              <td><input type="radio" name="sec5_q2" value="3"></td>
+              <td><input type="radio" name="sec5_q2" value="4"></td>
+              <td><input type="radio" name="sec5_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>I trust AI systems used in HR activities</td>
-              <td><input type="radio" name="sec6_q3" value="1" required></td>
-              <td><input type="radio" name="sec6_q3" value="2"></td>
-              <td><input type="radio" name="sec6_q3" value="3"></td>
-              <td><input type="radio" name="sec6_q3" value="4"></td>
-              <td><input type="radio" name="sec6_q3" value="5"></td>
+              <td><input type="radio" name="sec5_q3" value="1" required></td>
+              <td><input type="radio" name="sec5_q3" value="2"></td>
+              <td><input type="radio" name="sec5_q3" value="3"></td>
+              <td><input type="radio" name="sec5_q3" value="4"></td>
+              <td><input type="radio" name="sec5_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI enhances transparency in HR processes</td>
-              <td><input type="radio" name="sec6_q4" value="1" required></td>
-              <td><input type="radio" name="sec6_q4" value="2"></td>
-              <td><input type="radio" name="sec6_q4" value="3"></td>
-              <td><input type="radio" name="sec6_q4" value="4"></td>
-              <td><input type="radio" name="sec6_q4" value="5"></td>
+              <td><input type="radio" name="sec5_q4" value="1" required></td>
+              <td><input type="radio" name="sec5_q4" value="2"></td>
+              <td><input type="radio" name="sec5_q4" value="3"></td>
+              <td><input type="radio" name="sec5_q4" value="4"></td>
+              <td><input type="radio" name="sec5_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Employees are comfortable interacting with AI-enabled HR systems</td>
-              <td><input type="radio" name="sec6_q5" value="1" required></td>
-              <td><input type="radio" name="sec6_q5" value="2"></td>
-              <td><input type="radio" name="sec6_q5" value="3"></td>
-              <td><input type="radio" name="sec6_q5" value="4"></td>
-              <td><input type="radio" name="sec6_q5" value="5"></td>
+              <td><input type="radio" name="sec5_q5" value="1" required></td>
+              <td><input type="radio" name="sec5_q5" value="2"></td>
+              <td><input type="radio" name="sec5_q5" value="3"></td>
+              <td><input type="radio" name="sec5_q5" value="4"></td>
+              <td><input type="radio" name="sec5_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>The benefits of AI outweigh its potential risks</td>
-              <td><input type="radio" name="sec6_q6" value="1" required></td>
-              <td><input type="radio" name="sec6_q6" value="2"></td>
-              <td><input type="radio" name="sec6_q6" value="3"></td>
-              <td><input type="radio" name="sec6_q6" value="4"></td>
-              <td><input type="radio" name="sec6_q6" value="5"></td>
+              <td><input type="radio" name="sec5_q6" value="1" required></td>
+              <td><input type="radio" name="sec5_q6" value="2"></td>
+              <td><input type="radio" name="sec5_q6" value="3"></td>
+              <td><input type="radio" name="sec5_q6" value="4"></td>
+              <td><input type="radio" name="sec5_q6" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>I am willing to use AI-based HR systems in the future</td>
-              <td><input type="radio" name="sec6_q7" value="1" required></td>
-              <td><input type="radio" name="sec6_q7" value="2"></td>
-              <td><input type="radio" name="sec6_q7" value="3"></td>
-              <td><input type="radio" name="sec6_q7" value="4"></td>
-              <td><input type="radio" name="sec6_q7" value="5"></td>
+              <td><input type="radio" name="sec5_q7" value="1" required></td>
+              <td><input type="radio" name="sec5_q7" value="2"></td>
+              <td><input type="radio" name="sec5_q7" value="3"></td>
+              <td><input type="radio" name="sec5_q7" value="4"></td>
+              <td><input type="radio" name="sec5_q7" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -1028,7 +1192,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 7: EMPLOYEE SATISFACTION WITH AI-ENABLED HR ============ -->
+  <!-- ============ SECTION 6: EMPLOYEE SATISFACTION WITH AI-ENABLED HR ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">6</div>
@@ -1054,51 +1218,51 @@
           <tbody>
             <tr class="likert-row">
               <td>I am satisfied with AI-assisted HR services in my organization</td>
-              <td><input type="radio" name="sec7_q1" value="1" required></td>
-              <td><input type="radio" name="sec7_q1" value="2"></td>
-              <td><input type="radio" name="sec7_q1" value="3"></td>
-              <td><input type="radio" name="sec7_q1" value="4"></td>
-              <td><input type="radio" name="sec7_q1" value="5"></td>
+              <td><input type="radio" name="sec6_q1" value="1" required></td>
+              <td><input type="radio" name="sec6_q1" value="2"></td>
+              <td><input type="radio" name="sec6_q1" value="3"></td>
+              <td><input type="radio" name="sec6_q1" value="4"></td>
+              <td><input type="radio" name="sec6_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI has improved communication between HR and employees</td>
-              <td><input type="radio" name="sec7_q2" value="1" required></td>
-              <td><input type="radio" name="sec7_q2" value="2"></td>
-              <td><input type="radio" name="sec7_q2" value="3"></td>
-              <td><input type="radio" name="sec7_q2" value="4"></td>
-              <td><input type="radio" name="sec7_q2" value="5"></td>
+              <td><input type="radio" name="sec6_q2" value="1" required></td>
+              <td><input type="radio" name="sec6_q2" value="2"></td>
+              <td><input type="radio" name="sec6_q2" value="3"></td>
+              <td><input type="radio" name="sec6_q2" value="4"></td>
+              <td><input type="radio" name="sec6_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI has made HR processes more convenient and accessible</td>
-              <td><input type="radio" name="sec7_q3" value="1" required></td>
-              <td><input type="radio" name="sec7_q3" value="2"></td>
-              <td><input type="radio" name="sec7_q3" value="3"></td>
-              <td><input type="radio" name="sec7_q3" value="4"></td>
-              <td><input type="radio" name="sec7_q3" value="5"></td>
+              <td><input type="radio" name="sec6_q3" value="1" required></td>
+              <td><input type="radio" name="sec6_q3" value="2"></td>
+              <td><input type="radio" name="sec6_q3" value="3"></td>
+              <td><input type="radio" name="sec6_q3" value="4"></td>
+              <td><input type="radio" name="sec6_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI has improved responsiveness to employee concerns</td>
-              <td><input type="radio" name="sec7_q4" value="1" required></td>
-              <td><input type="radio" name="sec7_q4" value="2"></td>
-              <td><input type="radio" name="sec7_q4" value="3"></td>
-              <td><input type="radio" name="sec7_q4" value="4"></td>
-              <td><input type="radio" name="sec7_q4" value="5"></td>
+              <td><input type="radio" name="sec6_q4" value="1" required></td>
+              <td><input type="radio" name="sec6_q4" value="2"></td>
+              <td><input type="radio" name="sec6_q4" value="3"></td>
+              <td><input type="radio" name="sec6_q4" value="4"></td>
+              <td><input type="radio" name="sec6_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI has enhanced my overall experience with HR services</td>
-              <td><input type="radio" name="sec7_q5" value="1" required></td>
-              <td><input type="radio" name="sec7_q5" value="2"></td>
-              <td><input type="radio" name="sec7_q5" value="3"></td>
-              <td><input type="radio" name="sec7_q5" value="4"></td>
-              <td><input type="radio" name="sec7_q5" value="5"></td>
+              <td><input type="radio" name="sec6_q5" value="1" required></td>
+              <td><input type="radio" name="sec6_q5" value="2"></td>
+              <td><input type="radio" name="sec6_q5" value="3"></td>
+              <td><input type="radio" name="sec6_q5" value="4"></td>
+              <td><input type="radio" name="sec6_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>AI contributes positively to employee engagement in my organization</td>
-              <td><input type="radio" name="sec7_q6" value="1" required></td>
-              <td><input type="radio" name="sec7_q6" value="2"></td>
-              <td><input type="radio" name="sec7_q6" value="3"></td>
-              <td><input type="radio" name="sec7_q6" value="4"></td>
-              <td><input type="radio" name="sec7_q6" value="5"></td>
+              <td><input type="radio" name="sec6_q6" value="1" required></td>
+              <td><input type="radio" name="sec6_q6" value="2"></td>
+              <td><input type="radio" name="sec6_q6" value="3"></td>
+              <td><input type="radio" name="sec6_q6" value="4"></td>
+              <td><input type="radio" name="sec6_q6" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -1106,7 +1270,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 8: CHALLENGES OF AI ADOPTION IN HRM ============ -->
+  <!-- ============ SECTION 7: CHALLENGES OF AI ADOPTION IN HRM ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">7</div>
@@ -1132,51 +1296,51 @@
           <tbody>
             <tr class="likert-row">
               <td>Employees are concerned that AI may replace human jobs</td>
-              <td><input type="radio" name="sec8_q1" value="1" required></td>
-              <td><input type="radio" name="sec8_q1" value="2"></td>
-              <td><input type="radio" name="sec8_q1" value="3"></td>
-              <td><input type="radio" name="sec8_q1" value="4"></td>
-              <td><input type="radio" name="sec8_q1" value="5"></td>
+              <td><input type="radio" name="sec7_q1" value="1" required></td>
+              <td><input type="radio" name="sec7_q1" value="2"></td>
+              <td><input type="radio" name="sec7_q1" value="3"></td>
+              <td><input type="radio" name="sec7_q1" value="4"></td>
+              <td><input type="radio" name="sec7_q1" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Lack of adequate training limits effective AI utilization</td>
-              <td><input type="radio" name="sec8_q2" value="1" required></td>
-              <td><input type="radio" name="sec8_q2" value="2"></td>
-              <td><input type="radio" name="sec8_q2" value="3"></td>
-              <td><input type="radio" name="sec8_q2" value="4"></td>
-              <td><input type="radio" name="sec8_q2" value="5"></td>
+              <td><input type="radio" name="sec7_q2" value="1" required></td>
+              <td><input type="radio" name="sec7_q2" value="2"></td>
+              <td><input type="radio" name="sec7_q2" value="3"></td>
+              <td><input type="radio" name="sec7_q2" value="4"></td>
+              <td><input type="radio" name="sec7_q2" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Data privacy and security concerns affect AI adoption</td>
-              <td><input type="radio" name="sec8_q3" value="1" required></td>
-              <td><input type="radio" name="sec8_q3" value="2"></td>
-              <td><input type="radio" name="sec8_q3" value="3"></td>
-              <td><input type="radio" name="sec8_q3" value="4"></td>
-              <td><input type="radio" name="sec8_q3" value="5"></td>
+              <td><input type="radio" name="sec7_q3" value="1" required></td>
+              <td><input type="radio" name="sec7_q3" value="2"></td>
+              <td><input type="radio" name="sec7_q3" value="3"></td>
+              <td><input type="radio" name="sec7_q3" value="4"></td>
+              <td><input type="radio" name="sec7_q3" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>High implementation costs hinder AI deployment in HR</td>
-              <td><input type="radio" name="sec8_q4" value="1" required></td>
-              <td><input type="radio" name="sec8_q4" value="2"></td>
-              <td><input type="radio" name="sec8_q4" value="3"></td>
-              <td><input type="radio" name="sec8_q4" value="4"></td>
-              <td><input type="radio" name="sec8_q4" value="5"></td>
+              <td><input type="radio" name="sec7_q4" value="1" required></td>
+              <td><input type="radio" name="sec7_q4" value="2"></td>
+              <td><input type="radio" name="sec7_q4" value="3"></td>
+              <td><input type="radio" name="sec7_q4" value="4"></td>
+              <td><input type="radio" name="sec7_q4" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Resistance to change affects acceptance of AI technologies</td>
-              <td><input type="radio" name="sec8_q5" value="1" required></td>
-              <td><input type="radio" name="sec8_q5" value="2"></td>
-              <td><input type="radio" name="sec8_q5" value="3"></td>
-              <td><input type="radio" name="sec8_q5" value="4"></td>
-              <td><input type="radio" name="sec8_q5" value="5"></td>
+              <td><input type="radio" name="sec7_q5" value="1" required></td>
+              <td><input type="radio" name="sec7_q5" value="2"></td>
+              <td><input type="radio" name="sec7_q5" value="3"></td>
+              <td><input type="radio" name="sec7_q5" value="4"></td>
+              <td><input type="radio" name="sec7_q5" value="5"></td>
             </tr>
             <tr class="likert-row">
               <td>Technical challenges reduce the effectiveness of AI systems</td>
-              <td><input type="radio" name="sec8_q6" value="1" required></td>
-              <td><input type="radio" name="sec8_q6" value="2"></td>
-              <td><input type="radio" name="sec8_q6" value="3"></td>
-              <td><input type="radio" name="sec8_q6" value="4"></td>
-              <td><input type="radio" name="sec8_q6" value="5"></td>
+              <td><input type="radio" name="sec7_q6" value="1" required></td>
+              <td><input type="radio" name="sec7_q6" value="2"></td>
+              <td><input type="radio" name="sec7_q6" value="3"></td>
+              <td><input type="radio" name="sec7_q6" value="4"></td>
+              <td><input type="radio" name="sec7_q6" value="5"></td>
             </tr>
           </tbody>
         </table>
@@ -1184,7 +1348,7 @@
     </div>
   </div>
 
-  <!-- ============ SECTION 9: RECOMMENDATIONS ============ -->
+  <!-- ============ SECTION 8: RECOMMENDATIONS ============ -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-badge">8</div>
@@ -1201,7 +1365,7 @@
   <!-- SUBMIT BUTTON -->
   <div class="submit-zone">
     <button type="submit" class="btn">Submit Survey</button>
-    <div class="submit-note">🔒 Your responses are anonymous and used for academic research only.</div>
+    <div class="submit-note">🔒 Your responses are saved locally and completely confidential.</div>
   </div>
 </form>
 
@@ -1210,7 +1374,7 @@
   <div class="thanks" id="thanks">
     <div class="check">✓</div>
     <h2>Thank You!</h2>
-    <p>Your responses have been successfully recorded. Your input is invaluable to this research on AI in Human Resource Management.</p>
+    <p>Your responses have been successfully saved. Your input is invaluable to this research on AI in Human Resource Management.</p>
   </div>
 </div>
 
@@ -1220,6 +1384,44 @@
 </footer>
 
 <script>
+  // ============ ADMIN MODAL FUNCTIONS ============
+  function openAdminModal() {
+    document.getElementById('adminModal').classList.add('show');
+  }
+
+  function closeAdminModal() {
+    document.getElementById('adminModal').classList.remove('show');
+    document.getElementById('adminLoginForm').reset();
+    document.getElementById('adminErrorMsg').classList.remove('show');
+  }
+
+  function handleAdminLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('adminEmail').value;
+    const password = document.getElementById('adminPassword').value;
+    const errorMsg = document.getElementById('adminErrorMsg');
+
+    const correctEmail = 'questionnaireforms5@gmail.com';
+    const correctPassword = 'UIibadan2026';
+
+    if (email === correctEmail && password === correctPassword) {
+      // Store auth in session and redirect
+      sessionStorage.setItem('adminLoggedIn', 'true');
+      window.location.href = 'admin.html';
+    } else {
+      errorMsg.textContent = '❌ Invalid email or password. Access denied.';
+      errorMsg.classList.add('show');
+      document.getElementById('adminPassword').value = '';
+    }
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('adminModal').addEventListener('click', function(event) {
+    if (event.target === this) {
+      closeAdminModal();
+    }
+  });
+
   // ============ CONSENT LOGIC ============
   function consentYes() {
     document.getElementById('consentCard').style.display = 'none';
@@ -1264,8 +1466,6 @@
     const allInputs = form.querySelectorAll('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]');
     const radioGroups = new Set();
     const checkedRadios = new Set();
-    const filledTextareas = new Set();
-
     let totalFields = 0;
     let completedFields = 0;
 
@@ -1298,71 +1498,48 @@
   }
 
   // ============ FORM SUBMISSION ============
-  document.getElementById('survey').addEventListener('submit', async function(e) {
+  document.getElementById('survey').addEventListener('submit', function(e) {
     e.preventDefault();
 
-    // Validate required fields
+    // Validate
     if (!this.checkValidity()) {
       this.reportValidity();
       return false;
     }
 
-    // Collect form data
+    // Collect data
     const formData = new FormData(this);
-    const data = {};
+    const response = {};
     formData.forEach((value, key) => {
-      if (data[key]) {
-        data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+      if (response[key]) {
+        response[key] = Array.isArray(response[key]) ? [...response[key], value] : [response[key], value];
       } else {
-        data[key] = value;
+        response[key] = value;
       }
     });
 
-    // Prepare submission to Google Form
-    // Replace with your Google Form endpoint
-    const googleFormURL = 'https://docs.google.com/forms/u/0/d/e/YOUR_FORM_ID/formResponse';
-    const googleFormData = new FormData();
+    // Add timestamp
+    response.timestamp = new Date().toISOString();
+    response.submittedAt = new Date().toLocaleString();
 
-    // Map survey fields to Google Form entry IDs (you'll need to update these)
-    googleFormData.append('entry.XXXXXXXX', data.company || '');
-    googleFormData.append('entry.XXXXXXXX', data.gender || '');
-    googleFormData.append('entry.XXXXXXXX', data.age || '');
-    googleFormData.append('entry.XXXXXXXX', data.education || '');
-    googleFormData.append('entry.XXXXXXXX', data.department || '');
-    googleFormData.append('entry.XXXXXXXX', data.yearsService || '');
+    // Get existing responses from localStorage
+    let allResponses = JSON.parse(localStorage.getItem('surveyResponses')) || [];
+    allResponses.push(response);
 
-    // Map all Likert responses and recommendations
-    Object.keys(data).forEach(key => {
-      if (key.startsWith('sec')) {
-        googleFormData.append('entry.XXXXXXXX', data[key]);
-      }
-    });
+    // Save back to localStorage
+    localStorage.setItem('surveyResponses', JSON.stringify(allResponses));
 
-    googleFormData.append('entry.XXXXXXXX', data.recommendations || '');
-
-    try {
-      // Send to Google Form silently
-      await fetch(googleFormURL, {
-        method: 'POST',
-        body: googleFormData,
-        mode: 'no-cors'
-      });
-
-      // Show thank you
-      document.getElementById('survey').style.display = 'none';
-      document.getElementById('thanks').classList.add('show');
-      document.getElementById('bar').style.width = '100%';
-      document.getElementById('plabel').textContent = '100% complete';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (error) {
-      console.error('Submission error:', error);
-      alert('There was an issue submitting your response. Please try again.');
-    }
+    // Show thank you
+    document.getElementById('survey').style.display = 'none';
+    document.getElementById('thanks').classList.add('show');
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('plabel').textContent = '100% complete';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return false;
   });
 
-  // Initialize progress on page load
+  // Initialize
   window.addEventListener('load', function() {
     updateProgress();
   });
